@@ -1,26 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo App</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced Todo App</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
 </head>
+
 <body>
 
-    <div class="container">
-        <h1>Todo List</h1>
+<div class="background"></div>
 
-        <div class="todo-input">
-            <input type="text" id="taskInput" placeholder="Enter task">
-            <button onclick="addTask()">Add</button>
+<div class="container">
+
+    <h1>🚀 Ultimate Todo App</h1>
+
+    <form action="/add" method="POST" class="todo-form">
+
+        <input type="text"
+               name="title"
+               placeholder="Enter task..."
+               required>
+
+        <select name="priority">
+
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+
+        </select>
+
+        <input type="date" name="due_date">
+
+        <button type="submit">
+            Add Task
+        </button>
+
+    </form>
+
+    <div class="task-list">
+
+        {% for task in tasks %}
+
+        <div class="task-card">
+
+            <h2>{{ task[1] }}</h2>
+
+            <p>Priority: {{ task[2] }}</p>
+
+            <p>
+                Due Date:
+
+                {% if task[3] %}
+                    {{ task[3] }}
+                {% else %}
+                    No Due Date
+                {% endif %}
+            </p>
+
+            <p>
+                Status:
+
+                <span class="{{ task[4] }}">
+                    {{ task[4] }}
+                </span>
+            </p>
+
+            <div class="buttons">
+
+                <a href="/complete/{{ task[0] }}">
+                    <button class="complete">
+                        Complete
+                    </button>
+                </a>
+
+                <a href="/delete/{{ task[0] }}">
+                    <button class="delete">
+                        Delete
+                    </button>
+                </a>
+
+            </div>
+
         </div>
 
-        <ul id="taskList"></ul>
+        {% endfor %}
+
     </div>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
+
 </html>

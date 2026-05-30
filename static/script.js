@@ -1,49 +1,18 @@
-async function fetchTasks() {
-    const response = await fetch("/get_tasks");
-    const tasks = await response.json();
+document.addEventListener("mousemove", (e) => {
 
-    const taskList = document.getElementById("taskList");
-    taskList.innerHTML = "";
+    const cards = document.querySelectorAll(".task-card");
 
-    tasks.forEach((task, index) => {
-        const li = document.createElement("li");
+    cards.forEach((card) => {
 
-        li.innerHTML = `
-            ${task}
-            <button class="delete-btn" onclick="deleteTask(${index})">
-                Delete
-            </button>
-        `;
+        let x =
+        (window.innerWidth / 2 - e.pageX) / 40;
 
-        taskList.appendChild(li);
-    });
-}
+        let y =
+        (window.innerHeight / 2 - e.pageY) / 40;
 
-async function addTask() {
-    const input = document.getElementById("taskInput");
-    const task = input.value;
+        card.style.transform =
+        `rotateY(${x}deg) rotateX(${y}deg)`;
 
-    if (task.trim() === "") return;
-
-    await fetch("/add_task", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ task })
     });
 
-    input.value = "";
-
-    fetchTasks();
-}
-
-async function deleteTask(index) {
-    await fetch(`/delete_task/${index}`, {
-        method: "DELETE"
-    });
-
-    fetchTasks();
-}
-
-fetchTasks();
+});
